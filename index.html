@@ -36,7 +36,10 @@
 <div id="app" style="display:none; flex-direction:column; min-height:100vh;">
   <header>
     <div class="header-left"><span>🇬🇧</span> Vocab Trainer</div>
-    <button class="btn-link" id="changeKeyBtn">Trocar chave</button>
+    <div style="display:flex; gap:10px; align-items:center;">
+      <button class="btn-link" id="syncBtn">📂 Sync</button>
+      <button class="btn-link" id="changeKeyBtn">Trocar chave</button>
+    </div>
   </header>
 
   <main>
@@ -70,6 +73,31 @@
   <button class="notebook-fab" id="notebookFab" style="display:none;">
     📚 <span id="notebookCount">0</span>
   </button>
+</div>
+
+<!-- Sync Modal -->
+<div id="syncModal" class="modal-overlay" style="display:none;">
+  <div class="modal-box">
+    <p class="modal-title">📂 Sincronizar dados</p>
+    <p class="modal-desc">Exporte um código para restaurar suas palavras e chave API em qualquer dispositivo.</p>
+
+    <div class="sync-section">
+      <div class="label-small" style="margin-bottom:6px;">1. Exporte neste dispositivo</div>
+      <textarea id="syncExportBox" class="sync-textarea" readonly></textarea>
+      <button class="btn btn-outline" id="syncCopyBtn">📋 Copiar código</button>
+    </div>
+
+    <div class="sync-divider">── ou importe em outro dispositivo ──</div>
+
+    <div class="sync-section">
+      <div class="label-small" style="margin-bottom:6px;">2. Cole o código aqui</div>
+      <textarea id="syncImportBox" class="sync-textarea" placeholder="Cole o código exportado..."></textarea>
+      <p class="modal-error" id="syncError"></p>
+      <button class="btn btn-success" id="syncImportBtn">✓ Importar e aplicar</button>
+    </div>
+
+    <button class="btn-link sync-close-btn" id="syncClose">Fechar</button>
+  </div>
 </div>
 
 <!-- Flashcard Modal -->

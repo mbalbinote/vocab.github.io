@@ -111,6 +111,14 @@ var fcClose         = document.getElementById("fcClose");
 var fcPrev          = document.getElementById("fcPrev");
 var fcNext          = document.getElementById("fcNext");
 var fcDelete        = document.getElementById("fcDelete");
+var syncBtn         = document.getElementById("syncBtn");
+var syncModal       = document.getElementById("syncModal");
+var syncClose       = document.getElementById("syncClose");
+var syncExportBox   = document.getElementById("syncExportBox");
+var syncImportBox   = document.getElementById("syncImportBox");
+var syncCopyBtn     = document.getElementById("syncCopyBtn");
+var syncImportBtn   = document.getElementById("syncImportBtn");
+var syncError       = document.getElementById("syncError");
 
 // ── Helpers ───────────────────────────────────
 function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
@@ -443,6 +451,46 @@ function deleteCurrentFC() {
   fcCard.classList.remove("fc-flipped");
   renderFC();
 }
+// ── Sync ───────────────────────────────────────────
+syncBtn.addEventListener("click", function() {
+  var data = { v: 1, key: apiKey, words: getNotebook() };
+  syncExportBox.value = btoa(encodeURIComponent(JSON.stringify(data)));
+  syncImportBox.value = "";
+  syncError.textContent = "";
+  syncModal.style.display = "flex";
+});
+
+syncClose.addEventListener("click", function() {
+  syncModal.style.display = "none";
+});
+
+syncCopyBtn.addEventListener("click", function() {
+  syncExportBox.select();
+  syncExportBox.setSelectionRange(0, 99999);
+  try {
+    document.execCommand("copy");
+  } catch(e) {
+    navigator.clipboard && navigator.clipboard.writeText(syncExportBox.value);
+  }
+  syncCopyBtn.textContent = "✓ Copiado!";
+  setTimeout(function() { syncCopyBtn.innerHTML = "📋 Copiar código"; }, 2000);
+});
+
+syncImportBtn.addEventListener("click", function() {
+  var code = syncImportBox.value.trim();
+  if (!code) { syncError.textContent = "Cole o código antes de importar."; return; }
+  try {
+    var data = JSON.parse(decodeURIComponent(atob(code)));
+    if (!data || data.v !== 1) throw new Error("formato inválido");
+    if (data.key) { apiKey = data.key; lsSet(LS_KEY, data.key); }
+    if (Array.isArray(data.words)) { saveNotebook(data.words); updateFabCount(); }
+    syncModal.style.display = "none";
+    showToast("Dados importados com sucesso! 🎉");
+    if (apiKey && appEl.style.display === "none") { closeModal(); newRound(); }
+  } catch(e) {
+    syncError.textContent = "Código inválido. Verifique e tente novamente.";
+  }
+});
 // ── Boot ──────────────────────────────────────
 if (apiKey) { closeModal(); newRound(); } else { openModal(); }
 updateFabCount();

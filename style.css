@@ -317,3 +317,24 @@ footer { text-align: center; font-size: 0.7rem; color: #cbd5e1; padding: 16px 0 
   transition: background 0.15s;
 }
 .btn-fc-delete:hover { background: #ffe4e6; }
+
+/* ── Sync modal ──────────────────────────────── */
+.sync-section { margin-bottom: 4px; }
+.sync-textarea {
+  width: 100%;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-family: monospace;
+  font-size: 0.72rem;
+  color: #475569;
+  background: #f8fafc;
+  height: 72px;
+  resize: none;
+  outline: none;
+  margin-bottom: 8px;
+  word-break: break-all;
+}
+.sync-textarea:focus { border-color: #7c3aed; }
+.sync-divider { text-align: center; font-size: 0.72rem; color: #cbd5e1; margin: 14px 0; }
+.sync-close-btn { display: block; width: 100%; text-align: center; margin-top: 12px; font-size: 0.85rem; }
