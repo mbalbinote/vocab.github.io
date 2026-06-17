@@ -35,14 +35,21 @@
 <!-- App -->
 <div id="app" style="display:none; flex-direction:column; min-height:100vh;">
   <header>
-    <div class="header-left"><span>🇬🇧</span> Vocab Trainer</div>
+    <div class="header-left"><span>🇬🇧</span> English Trainer</div>
     <div style="display:flex; gap:10px; align-items:center;">
       <button class="btn-link" id="syncBtn">📂 Sync</button>
       <button class="btn-link" id="changeKeyBtn">Trocar chave</button>
     </div>
   </header>
 
-  <main>
+  <!-- Tab Navigation -->
+  <div class="tab-nav">
+    <button class="tab-btn active" data-tab="vocab">📚 Vocab Trainer</button>
+    <button class="tab-btn" data-tab="qa">💡 QA Flashcards</button>
+  </div>
+
+  <!-- VOCAB TRAINER TAB -->
+  <main id="vocab-tab">
     <!-- Word card -->
     <div class="card">
       <div class="label-small">Palavra sorteada</div>
@@ -69,7 +76,54 @@
     <div id="feedbackArea"></div>
   </main>
 
-  <footer>English Vocab Trainer &bull; powered by Groq</footer>
+  <!-- QA FLASHCARDS TAB -->
+  <main id="qa-tab" style="display:none;">
+    <div class="qa-container">
+      <div class="qa-header">
+        <h2 style="margin-bottom:10px;">QA Flashcards — 80 Termos</h2>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <span class="qa-stat">📊 <span id="qa-total">80</span> termos</span>
+          <span class="qa-stat">📁 <span id="qa-cats">8</span> categorias</span>
+          <span class="qa-stat">⏱️ <span id="qa-progress">1/80</span></span>
+        </div>
+      </div>
+
+      <div class="qa-filters" id="qaFilters"></div>
+
+      <div class="qa-progress-bar"><div class="qa-progress-fill" id="qaProgFill" style="width:1.25%"></div></div>
+
+      <div class="qa-hint-flip">👆 Toque no card para ver a definição + exemplo</div>
+
+      <div class="qa-card-area">
+        <div class="qa-flashcard" id="qaFlashcard">
+          <div class="qa-card-inner" id="qaCardInner">
+            <div class="qa-card-face qa-card-front">
+              <span class="qa-badge" id="qaFrontBadge"></span>
+              <div class="qa-term" id="qaFrontTerm"></div>
+              <div class="qa-hint" id="qaFrontHint"></div>
+            </div>
+            <div class="qa-card-face qa-card-back">
+              <span class="qa-badge" id="qaBackBadge"></span>
+              <div class="qa-def" id="qaBackDef"></div>
+              <div class="qa-ex" id="qaBackEx"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-nav">
+        <div class="qa-nav-buttons">
+          <button class="btn btn-outline" id="qaPrevBtn">⬅️ Anterior</button>
+          <button class="btn btn-outline" id="qaNextBtn">Próximo ➡️</button>
+        </div>
+        <button class="btn btn-outline" id="qaShuffleBtn">🔀 Embaralhar</button>
+      </div>
+
+      <button class="btn btn-primary" id="qaExportBtn" style="margin-top:8px;">📥 Exportar CSV para Anki</button>
+    </div>
+  </main>
+
+  <footer>English Trainer &bull; powered by Groq</footer>
   <button class="notebook-fab" id="notebookFab" style="display:none;">
     📚 <span id="notebookCount">0</span>
   </button>
